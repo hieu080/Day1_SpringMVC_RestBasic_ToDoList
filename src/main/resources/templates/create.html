@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create new Task</title>
+</head>
+<body>
+<h1>Create Task</h1>
+<form th:action="@{/tasks/create}" th:object="${task}" method="post">
+    <label>Title: <input type="text" th:field="*{title}" /></label><br/>
+    <label>Description: <textarea th:field="*{description}"></textarea></label><br/>
+    <label>Status:
+        <select th:field="*{status}">
+            <option th:value="PENDING">PENDING</option>
+            <option th:value="IN_PROGRESS">IN_PROGRESS</option>
+            <option th:value="COMPLETED">COMPLETED</option>
+        </select>
+    </label><br/>
+    <label>Due Date: <input type="datetime-local" th:field="*{dueDate}" /></label><br/>
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>
